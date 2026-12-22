@@ -1,0 +1,50 @@
+name: CFTC TFF (Institutional Positioning)
+
+on:
+  schedule:
+    # 매일 07:10 KST (22:10 UTC). CFTC 발표는 수·금 15:30 ET = 목·토 05:30 KST(서머타임 04:30).
+    # 새 데이터가 없는 날은 파일이 안 바뀌어 커밋도 없음. 휴일 순연·cron 누락은 다음 날 자동 보정.
+    - cron: "10 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cftc-tff
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install requests
+
+      - name: Fetch CFTC TFF
+        run: python scripts/fetch_cftc_tff.py
+
+      - name: Commit (out/cftc only)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out/cftc
+          if git diff --cached --quiet; then
+            echo "no new data"
+            exit 0
+          fi
+          git commit -m "cftc: TFF update"
+          for i in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1
