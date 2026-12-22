@@ -14,10 +14,12 @@ BM Institutional Positioning - CME 비트코인 선물 베이시스(근사) + �
 
 실행 (레포 루트에서):   python scripts/fetch_btc_basis.py
 출력: out/cftc/btc_basis_daily.csv
+      out/cftc/price_history.json   (BTC·ETH 일별 종가, 2018년부터 - 대시보드 가격 겹치기용)
 """
 import argparse
 import calendar
 import csv
+import json
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -35,6 +37,9 @@ HEADERS = {
 FUT, SPOT = "BTC=F", "BTC-USD"
 MIN_MATCHED_HOURS = 6     # 하루에 맞물린 시간봉이 이보다 적으면 그날 베이시스는 비움
 MIN_DTE_FOR_ANNUAL = 5    # 만기까지 일수가 이보다 적으면 연율화하지 않음
+
+PRICE_SYMBOLS = {"BTC": "BTC-USD", "ETH": "ETH-USD"}
+PRICE_START = date(2018, 1, 1)
 
 COLUMNS = ["date", "spot_close", "basis_pct", "matched_hours", "dte", "basis_ann_pct", "method"]
 
@@ -124,6 +129,30 @@ def daily_close_basis(spot_daily):
     return out
 
 
+def fetch_price_history(today):
+    """대시보드용 일별 종가. 범위가 길면 야후가 월봉으로 줄여 주는 경우가 있어 간격을 확인한다."""
+    out = {}
+    for asset, sym in PRICE_SYMBOLS.items():
+        best = None
+        for rng in ("max", "10y", "5y"):
+            try:
+                pts = yahoo_chart(sym, rng, "1d")
+            except RuntimeError as e:
+                print("  skip %s" % e)
+                continue
+            days = sorted({utc_date(t): c for t, c in pts}.items())
+            days = [(d, c) for d, c in days if PRICE_START <= d < today]
+            gaps = sorted((days[i + 1][0] - days[i][0]).days for i in range(len(days) - 1))
+            if len(days) > 300 and gaps[len(gaps) // 2] <= 2:   # 중앙 간격 2일 이하 = 일봉
+                best = days
+                print("  %s %s/1d: %d days (%s ~ %s)" % (sym, rng, len(days), days[0][0], days[-1][0]))
+                break
+            print("  skip %s %s: 일봉이 아님" % (sym, rng))
+        if best:
+            out[asset] = [[d.isoformat(), round(c, 2)] for d, c in best]
+    return out
+
+
 def load_existing(path):
     rows = {}
     if path.exists():
@@ -195,6 +224,16 @@ def main():
         w.writeheader()
         for k in sorted(rows):
             w.writerow(rows[k])
+
+    print("fetch price history")
+    try:
+        prices = fetch_price_history(today)
+        if prices:
+            with (path.parent / "price_history.json").open("w", encoding="utf-8", newline="\n") as f:
+                json.dump(prices, f, separators=(",", ":"))
+                f.write("\n")
+    except Exception as e:  # noqa: BLE001 - 가격 이력 실패는 베이시스 결과에 영향 주지 않음
+        print("  price history failed: %s" % e)
 
     with_basis = [r for r in rows.values() if r["basis_pct"] != ""]
     changed = sum(1 for k, v in rows.items() if before.get(k) != v)
