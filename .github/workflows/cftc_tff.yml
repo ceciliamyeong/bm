@@ -31,6 +31,10 @@ jobs:
       - name: Fetch CFTC TFF
         run: python scripts/fetch_cftc_tff.py
 
+      - name: Fetch BTC basis (Yahoo)
+        continue-on-error: true
+        run: python scripts/fetch_btc_basis.py
+
       - name: Cross ETF x TFF
         run: python scripts/cross_etf_tff.py
 
