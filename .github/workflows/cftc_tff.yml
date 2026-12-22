@@ -31,7 +31,11 @@ jobs:
       - name: Fetch CFTC TFF
         run: python scripts/fetch_cftc_tff.py
 
+      - name: Cross ETF x TFF
+        run: python scripts/cross_etf_tff.py
+
       - name: Commit (out/cftc only)
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
