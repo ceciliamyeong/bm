@@ -133,6 +133,13 @@ jobs:
           last_date = last_parts[0]
           last_index = float(last_parts[1])
 
+          # 같은 날짜 재실행이면 전일 확정 지수 기준으로 다시 계산 (당일 수익률 중복 반영 방지)
+          if date == last_date:
+              if len(lines) < 3:
+                  print("[backfill] no previous row to rebase; skip")
+                  raise SystemExit(0)
+              last_index = float(lines[-2].strip().split(",")[1])
+
           # 3) 같은 날짜면 덮어쓰기, 더 최신이면 갭필 후 append
           import datetime as _dt
 
