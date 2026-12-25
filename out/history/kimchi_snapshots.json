@@ -1,57 +1,6 @@
 [
   {
     "schema": "smart_kimchi_v2",
-    "timestamp_kst": "2026-11-04T09:46:27+0900",
-    "timestamp_label": "11/04 09:46 KST",
-    "prices": {
-      "upbit": {
-        "KRW-BTC": 103817000.0,
-        "KRW-ETH": 3053000.0,
-        "KRW-XRP": 1697.0,
-        "KRW-USDT": 1348.0
-      },
-      "binance": {
-        "BTCUSDT": 76984.63,
-        "ETHUSDT": 2266.84,
-        "XRPUSDT": 1.258
-      },
-      "fx": {
-        "USDKRW": 1344.98,
-        "source": "yahoo_finance_direct"
-      }
-    },
-    "kimchi_premium_pct": {
-      "BTC": 0.265,
-      "ETH": 0.136,
-      "XRP": 0.296
-    },
-    "cb_premium_pct": -0.162,
-    "kimchi_delta_pp": {
-      "BTC": -0.015,
-      "ETH": -0.178,
-      "XRP": -0.026
-    },
-    "driver_share_pct": {
-      "BTC": 6.9,
-      "ETH": 81.4,
-      "XRP": 11.7
-    },
-    "diagnostics": {
-      "local_usdt_premium_hint_pct": 0.225
-    },
-    "smart_kimchi": {
-      "type": "Neutral",
-      "rationale": "뚜렷한 과열/제약 신호가 약함",
-      "score_v1": 46.2,
-      "inputs": {
-        "total_krw_24h": 1412343721637.2654,
-        "top10_share_pct": 58.51435580749095,
-        "stable_dominance_pct": 14.018037504138869
-      }
-    }
-  },
-  {
-    "schema": "smart_kimchi_v2",
     "timestamp_kst": "2026-11-04T16:12:37+0900",
     "timestamp_label": "11/04 16:12 KST",
     "prices": {
@@ -13766,6 +13715,57 @@
         "total_krw_24h": 2141481202528.2996,
         "top10_share_pct": 60.16733292973363,
         "stable_dominance_pct": 10.197255461892635
+      }
+    }
+  },
+  {
+    "schema": "smart_kimchi_v2",
+    "timestamp_kst": "2026-12-26T02:40:10+0900",
+    "timestamp_label": "12/26 02:40 KST",
+    "prices": {
+      "upbit": {
+        "KRW-BTC": 66700000.0,
+        "KRW-ETH": 2121000.0,
+        "KRW-XRP": 1093.0,
+        "KRW-USDT": 1351.0
+      },
+      "binance": {
+        "BTCUSDT": 49356.32,
+        "ETHUSDT": 1569.3,
+        "XRPUSDT": 0.8095
+      },
+      "fx": {
+        "USDKRW": 1342.14,
+        "source": "yahoo_finance_direct"
+      }
+    },
+    "kimchi_premium_pct": {
+      "BTC": 0.69,
+      "ETH": 0.702,
+      "XRP": 0.602
+    },
+    "cb_premium_pct": -0.043,
+    "kimchi_delta_pp": {
+      "BTC": 0.276,
+      "ETH": 0.359,
+      "XRP": 0.16
+    },
+    "driver_share_pct": {
+      "BTC": 34.7,
+      "ETH": 45.2,
+      "XRP": 20.1
+    },
+    "diagnostics": {
+      "local_usdt_premium_hint_pct": 0.66
+    },
+    "smart_kimchi": {
+      "type": "Neutral",
+      "rationale": "뚜렷한 과열/제약 신호가 약함",
+      "score_v1": 48.3,
+      "inputs": {
+        "total_krw_24h": 1948609533975.9607,
+        "top10_share_pct": 57.762576723458615,
+        "stable_dominance_pct": 10.144087089955187
       }
     }
   }
