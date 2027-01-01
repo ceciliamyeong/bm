@@ -709,5 +709,242 @@
         }
       ]
     }
+  },
+  {
+    "schema": "krw_rolling24h_v1",
+    "timestamp_kst": "2027-01-01T11:23:04+0900",
+    "timestamp_label": "01/01 11:23 KST",
+    "totals": {
+      "combined_24h": 2146346583464.9248,
+      "upbit_24h": 1214085693512.7314,
+      "bithumb_24h": 747021265760.1877,
+      "coinone_24h": 144460841855.72742,
+      "korbit_24h": 40778782336.28045
+    },
+    "stablecoins": {
+      "total_stable_vol_24h": 193648538500.9705,
+      "stable_dominance_pct": 9.022239930531475,
+      "by_asset": {
+        "USDC": 12653608758.384052,
+        "USDT": 180967102090.99744,
+        "PYUSD": 27827651.588992797,
+        "DAI": 0.0
+      }
+    },
+    "by_exchange_top": {
+      "upbit_top5": [
+        {
+          "symbol": "KRW-BTC",
+          "value": 125784639762.78174
+        },
+        {
+          "symbol": "KRW-MINA",
+          "value": 91747525310.85461
+        },
+        {
+          "symbol": "KRW-XRP",
+          "value": 81964728768.3489
+        },
+        {
+          "symbol": "KRW-USDT",
+          "value": 67442927707.556274
+        },
+        {
+          "symbol": "KRW-ETH",
+          "value": 61750782512.0372
+        }
+      ],
+      "bithumb_top5": [
+        {
+          "symbol": "KRW-MAGMA",
+          "value": 144742078069.73965
+        },
+        {
+          "symbol": "KRW-BTC",
+          "value": 70157719568.22
+        },
+        {
+          "symbol": "KRW-USDT",
+          "value": 54555249982.692696
+        },
+        {
+          "symbol": "KRW-XRP",
+          "value": 38519301763.950264
+        },
+        {
+          "symbol": "KRW-BTW",
+          "value": 31147439045.69238
+        }
+      ],
+      "coinone_top5": [
+        {
+          "symbol": "KRW-BTC",
+          "value": 56744130798.7993
+        },
+        {
+          "symbol": "KRW-USDT",
+          "value": 28417333871.9071
+        },
+        {
+          "symbol": "KRW-XRP",
+          "value": 18285416363.7854
+        },
+        {
+          "symbol": "KRW-ETH",
+          "value": 14757780156.5942
+        },
+        {
+          "symbol": "KRW-USDC",
+          "value": 11071915141.0423
+        }
+      ],
+      "korbit_top5": [
+        {
+          "symbol": "KRW-USDT",
+          "value": 30551590528.84138
+        },
+        {
+          "symbol": "KRW-BTC",
+          "value": 5056436701.54766
+        },
+        {
+          "symbol": "KRW-XRP",
+          "value": 2211004939.2241855
+        },
+        {
+          "symbol": "KRW-ETH",
+          "value": 1500967319.0794199
+        },
+        {
+          "symbol": "KRW-SOL",
+          "value": 433281895.47794104
+        }
+      ]
+    },
+    "top10": {
+      "top10_total_24h": 1117791705470.2732,
+      "rest_total_24h": 1028554877994.6516,
+      "top10_share_pct": 52.078807499289404,
+      "coins": [
+        {
+          "symbol": "KRW-BTC",
+          "value": 257742926831.3487,
+          "share_pct": 12.008448626934472,
+          "change_rate_24h": -0.0014682088
+        },
+        {
+          "symbol": "KRW-USDT",
+          "value": 180967102090.99744,
+          "share_pct": 8.431401689043886,
+          "change_rate_24h": 0.0
+        },
+        {
+          "symbol": "KRW-MAGMA",
+          "value": 144742078069.73965,
+          "share_pct": 6.743648914150542,
+          "change_rate_24h": null
+        },
+        {
+          "symbol": "KRW-XRP",
+          "value": 140980451835.30875,
+          "share_pct": 6.568391746300308,
+          "change_rate_24h": 0.000999001
+        },
+        {
+          "symbol": "KRW-MINA",
+          "value": 114768303677.95349,
+          "share_pct": 5.3471468476763375,
+          "change_rate_24h": -0.0403508772
+        },
+        {
+          "symbol": "KRW-ETH",
+          "value": 108350072109.18806,
+          "share_pct": 5.048116317462329,
+          "change_rate_24h": -0.0041608877
+        },
+        {
+          "symbol": "KRW-HOME",
+          "value": 48834684167.1603,
+          "share_pct": 2.2752469029640454,
+          "change_rate_24h": -0.0437956204
+        },
+        {
+          "symbol": "KRW-FLUID",
+          "value": 46916979090.98174,
+          "share_pct": 2.185899493232913,
+          "change_rate_24h": -0.0444915254
+        },
+        {
+          "symbol": "KRW-SOL",
+          "value": 40539906477.218285,
+          "share_pct": 1.8887865915752176,
+          "change_rate_24h": -0.0012368584
+        },
+        {
+          "symbol": "KRW-PROVE",
+          "value": 33949201120.376926,
+          "share_pct": 1.5817203699493632,
+          "change_rate_24h": 0.0069444444
+        }
+      ]
+    },
+    "winner_loser": {
+      "basis": "upbit_24h_change_rate",
+      "filter": "stable_excluded, min_volume_5B",
+      "winners": [
+        {
+          "symbol": "KRW-RITUAL",
+          "change_rate_24h": 0.1671309192,
+          "upbit_volume_24h": 20391831652.962254
+        },
+        {
+          "symbol": "KRW-META2",
+          "change_rate_24h": 0.1247415575,
+          "upbit_volume_24h": 12414947985.36772
+        },
+        {
+          "symbol": "KRW-WAVES",
+          "change_rate_24h": 0.0967741935,
+          "upbit_volume_24h": 7043345586.96298
+        },
+        {
+          "symbol": "KRW-AXIS",
+          "change_rate_24h": 0.0435706695,
+          "upbit_volume_24h": 6145925469.544601
+        },
+        {
+          "symbol": "KRW-KMNO",
+          "change_rate_24h": 0.0410447761,
+          "upbit_volume_24h": 6752658351.576317
+        }
+      ],
+      "losers": [
+        {
+          "symbol": "KRW-FLUID",
+          "change_rate_24h": -0.0444915254,
+          "upbit_volume_24h": 39078605629.59138
+        },
+        {
+          "symbol": "KRW-HOME",
+          "change_rate_24h": -0.0437956204,
+          "upbit_volume_24h": 30127225989.675777
+        },
+        {
+          "symbol": "KRW-MINA",
+          "change_rate_24h": -0.0403508772,
+          "upbit_volume_24h": 91747525310.85461
+        },
+        {
+          "symbol": "KRW-RED",
+          "change_rate_24h": -0.0367647059,
+          "upbit_volume_24h": 21769737664.694546
+        },
+        {
+          "symbol": "KRW-MLK",
+          "change_rate_24h": -0.0313315927,
+          "upbit_volume_24h": 23706910411.51665
+        }
+      ]
+    }
   }
 ]
